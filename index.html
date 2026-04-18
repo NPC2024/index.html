@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Discord App</title>
+    <script src="https://unpkg.com/@discord/embedded-app-sdk"></script>
+</head>
+<body style="background: #232428; color: white; font-family: 'gg sans', sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0;">
+
+    <div style="text-align: center; border: 2px solid #5865f2; padding: 30px; border-radius: 15px; background: #2b2d31; box-shadow: 0 8px 24px rgba(0,0,0,0.5);">
+        <h1 style="color: #5865f2; margin-bottom: 10px;">APP CONECTADO 🚀</h1>
+        <p style="color: #b5bac1; margin-bottom: 20px;">ID: 1494980771050557531</p>
+        
+        <button id="btn" style="background: #5865f2; color: white; border: none; padding: 12px 24px; border-radius: 4px; cursor: pointer; font-weight: bold; font-size: 16px; transition: 0.2s;">
+            CLICAR NO DISCORD
+        </button>
+    </div>
+
+    <script>
+        // Inicializa o SDK com o seu ID
+        const discordSdk = new window.discordSdk.DiscordSDK("1494980771050557531");
+
+        async function setup() {
+            try {
+                await discordSdk.ready();
+                console.log("Discord SDK está pronto e autenticado!");
+            } catch (error) {
+                console.error("Erro ao carregar SDK:", error);
+            }
+        }
+
+        setup();
+
+        // Feedback visual ao clicar
+        document.getElementById('btn').onclick = () => {
+            alert('A interação funcionou dentro do seu App!');
+        };
+    </script>
+</body>
+</html>
